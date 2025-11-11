@@ -1,0 +1,37 @@
+{
+  "name": "workers",
+  "version": "1.0.0",
+  "description": "A comprehensive worker backend system for Aetrix AI that provides distributed processing capabilities through specialized worker services.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc -b",
+    "dev": "tsc -b && concurrently \"npm run dev:mailer\" \"npm run dev:github\" \"npm run dev:docs\" \"npm run dev:deployer\"",
+    "dev:mailer": "tsc -b && node dist/workers/email-worker.js",
+    "dev:github": "tsc -b && node dist/workers/github-worker.js",
+    "dev:docs": "tsc -b && node dist/workers/docs-worker.js",
+    "dev:deployer": "tsc -b && node dist/workers/deploy-worker.js",
+    "start": "concurrently \"npm run start:mailer\" \"npm run start:github\" \"npm run start:docs\" \"npm run start:deployer\"",
+    "start:mailer": "node dist/workers/email-worker.js",
+    "start:github": "node dist/workers/github-worker.js",
+    "start:docs": "node dist/workers/docs-worker.js",
+    "start:deployer": "node dist/workers/deploy-worker.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aetrix-ai/workers.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Aetrix-ai/workers/issues"
+  },
+  "homepage": "https://github.com/Aetrix-ai/workers#readme",
+  "dependencies": {
+    "@types/node": "^24.10.0",
+    "dotenv": "^17.2.3",
+    "pino": "^10.1.0"
+  }
+}
