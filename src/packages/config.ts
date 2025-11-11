@@ -12,8 +12,6 @@ export const logger = pino({
 const Credentials = {
   //TODO: Replace it with gemini // or any provided LLM api key
   OPENAI_API_KEY: process.env.OPENAI_API_KEY,
-  KAFKA_CLIENT_ID: process.env.KAFKA_CLIENT_ID,
-  KAFKA_GROUP_ID: process.env.KAFKA_GROUP_ID,
   KAFKA_BROKER: process.env.KAFKA_BROKER,
   KAFKA_TOPIC: process.env.KAFKA_TOPIC,
   ENVIRONMENT: process.env.ENVIRONMENT || "development",
@@ -33,15 +31,6 @@ export const loadConfig = (): typeof Credentials => {
       throw new Error("Missing OPENAI_API_KEY in environment variables");
     }
 
-    if (!Credentials.KAFKA_CLIENT_ID) {
-      logger.error("Missing KAFKA_CLIENT_ID in environment variables");
-      throw new Error("Missing KAFKA_CLIENT_ID in environment variables");
-    }
-
-    if (!Credentials.KAFKA_GROUP_ID) {
-      logger.error("Missing KAFKA_GROUP_ID in environment variables");
-      throw new Error("Missing KAFKA_GROUP_ID in environment variables");
-    }
 
     if (!Credentials.KAFKA_BROKER) {
       logger.error("Missing KAFKA_BROKER in environment variables");
@@ -60,17 +49,6 @@ export const loadConfig = (): typeof Credentials => {
       logger.warn("Missing OPENAI_API_KEY in environment variables");
     }
 
-    if (!Credentials.KAFKA_CLIENT_ID) {
-      logger.warn("Missing KAFKA_CLIENT_ID in environment variables");
-      // client id is required even in development to connect to kafka
-      throw new Error("Missing KAFKA_CLIENT_ID in environment variables");
-    }
-
-    if (!Credentials.KAFKA_GROUP_ID) {
-      // Group ID is required even in development to connect to Kafka
-      logger.error("Missing KAFKA_GROUP_ID in environment variables");
-      throw new Error("Missing KAFKA_GROUP_ID in environment variables");
-    }
 
     if (!Credentials.KAFKA_BROKER) {
       logger.error("Missing KAFKA_BROKER in environment variables");
