@@ -150,22 +150,85 @@ npm run start:docs
 npm run start:deployer
 ```
 
-## Architecture
+## Technology Stack
 
-Each worker operates independently and can be scaled horizontally based on demand. The modular design allows for:
+- **TypeScript**: Type-safe development with modern ES modules
+- **Kafka**: Distributed message streaming platform for reliable task processing
+- **KafkaJS**: Native Kafka client for Node.js
+- **Pino**: High-performance logging library
+- **Dotenv**: Environment variable management
 
-- **Independent scaling** of individual services
-- **Fault isolation** - if one worker fails, others continue operating
-- **Flexible deployment** - deploy only the workers you need
-- **Easy maintenance** - update workers individually without affecting the entire system
+## Current Implementation Status
+
+### ✅ Implemented
+- **Kafka Integration**: Full KafkaClient implementation with consumer management
+- **Configuration System**: Environment-based config with validation
+- **Logging Infrastructure**: Structured logging with Pino
+- **TypeScript Setup**: Modern TypeScript configuration with ES modules
+- **Build System**: Automated compilation and development scripts
+
+### 🚧 In Progress
+- **Worker Implementations**: Individual worker logic (email, GitHub, docs, deploy)
+- **Message Type Definitions**: Structured message schemas
+- **AI Service Integration**: LLM API integrations
+
+### 📋 Planned
+- **Error Handling**: Enhanced error recovery and retry mechanisms
+- **Monitoring**: Health checks and metrics collection
+- **Testing**: Comprehensive test suite
+- **Docker Support**: Containerization for easy deployment
+
+## Development Notes
+
+### Kafka Consumer Implementation
+
+The `KafkaClient` class provides:
+- Automatic consumer group management
+- Message parsing and error handling
+- Configurable topic subscription
+- Connection management and reconnection
+
+### Environment Configuration
+
+The configuration system supports:
+- **Development mode**: Relaxed validation, localhost defaults
+- **Production mode**: Strict validation, all credentials required
+- **Automatic validation**: Environment variable checking on startup
+
+### Worker Pattern
+
+Each worker follows the pattern:
+1. Initialize KafkaClient with specific topic
+2. Define message processing callback
+3. Handle business logic for the worker type
+4. Log operations and errors appropriately
+
+## Kafka Setup
+
+For local development, you can run Kafka using Docker:
+
+```bash
+# Start Kafka with Docker Compose (example)
+docker run -d \
+  --name kafka \
+  -p 9092:9092 \
+  -e KAFKA_ZOOKEEPER_CONNECT=localhost:2181 \
+  -e KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092 \
+  confluentinc/cp-kafka:latest
+```
 
 ## Contributing
 
-We welcome contributions! Please read our contributing guidelines and submit pull requests for any improvements.
+We welcome contributions! Please:
+
+1. Follow the existing TypeScript patterns
+2. Add appropriate logging for new features
+3. Update environment configuration as needed
+4. Test with both development and production configurations
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the ISC License - see the package.json file for details.
 
 ## Support
 
