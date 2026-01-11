@@ -1,0 +1,11 @@
+import { Template, defaultBuildLogger } from 'e2b'
+import { template } from './template.js'
+
+async function main() {
+  await Template.build(template, {
+    alias: 'aetrix-sandbox',
+    onBuildLogs: defaultBuildLogger(),
+  });
+}
+
+main().catch(console.error);
